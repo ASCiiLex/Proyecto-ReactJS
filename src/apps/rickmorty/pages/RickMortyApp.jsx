@@ -1,4 +1,3 @@
-export default function RickMortyApp() { return <h2>Rick & Morty Explorer</h2>; }import { useState } from "react";
 import { useRickMorty } from "../hooks/useRickMorty";
 
 import RMControls from "../components/RMControls";
