@@ -3,8 +3,6 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 
-import Home from "./pages/Home";
-
 import BuscaminasApp from "./apps/buscaminas/pages/BuscaminasApp";
 import SudokuApp from "./apps/sudoku/pages/SudokuApp";
 import CatGalleryApp from "./apps/catgallery/pages/CatGalleryApp";
@@ -17,17 +15,14 @@ export default function App() {
 
       <main>
         <Routes>
-          {/* Página principal estilo 2ª foto */}
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<></>} />
 
-          {/* Mini‑apps */}
           <Route path="/buscaminas" element={<BuscaminasApp />} />
           <Route path="/sudoku" element={<SudokuApp />} />
           <Route path="/catgallery" element={<CatGalleryApp />} />
           <Route path="/rickmorty" element={<RickMortyApp />} />
 
-          {/* Cualquier ruta desconocida → Home */}
-          <Route path="*" element={<Home />} />
+          <Route path="*" element={<></>} />
         </Routes>
       </main>
 

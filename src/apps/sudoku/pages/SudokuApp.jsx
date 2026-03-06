@@ -8,12 +8,14 @@ export default function SudokuApp() {
   const { board, message, updateCell, clearBoard, solve } = useSudoku();
 
   return (
-    <section>
+    <section className="sudoku-app">
       <h2>Sudoku Solver</h2>
 
       <SudokuBoard board={board} updateCell={updateCell} />
 
-      <SudokuControls solve={solve} clearBoard={clearBoard} />
+      <div className="sudoku-buttons">
+        <SudokuControls solve={solve} clearBoard={clearBoard} />
+      </div>
 
       <SudokuMessage message={message} />
     </section>

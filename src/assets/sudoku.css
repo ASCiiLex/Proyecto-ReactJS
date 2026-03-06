@@ -1,40 +1,53 @@
 /* =========================================
-   SUDOKU SOLVER
+   SUDOKU SOLVER – CONTENEDOR PRINCIPAL
+========================================= */
+
+.sudoku-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 673px;
+  margin: 20px auto;
+  gap: 20px;
+}
+
+/* =========================================
+   BOTONES (ENVOLTORIO)
+========================================= */
+
+.sudoku-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+/* =========================================
+   CONTROLES (BOTONES)
 ========================================= */
 
 #sudoku-controls {
   display: flex;
   gap: 15px;
+  justify-content: center;
   margin-bottom: 15px;
 }
 
-#sudoku-controls button {
-  padding: 8px 16px;
-  background: #1976d2;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 15px;
-}
-
-#sudoku-controls button:hover {
-  background: #125a9c;
-}
+/* =========================================
+   TABLERO SUDOKU
+========================================= */
 
 #sudoku-board {
   display: grid;
-  grid-template-columns: repeat(9, 40px);
+  grid-template-columns: repeat(9, 73px);
   gap: 2px;
+  margin: 0 auto;
 }
 
-#sudoku-controls,
-#sudoku-board,
-#sudoku-message {
-  margin-left: auto;
-  margin-right: auto;
-  text-align: center;
-}
+/* =========================================
+   CELDAS
+========================================= */
 
 .sdk-cell {
   width: 40px;
@@ -43,12 +56,14 @@
   font-size: 20px;
   border: 1px solid #ccc;
   outline: none;
+  background: white;
 }
 
 .sdk-cell:focus {
   border-color: #1976d2;
 }
 
+/* Bordes gruesos para bloques 3x3 */
 .sdk-block-border {
   border-right: 3px solid #000 !important;
 }
@@ -57,17 +72,24 @@
   border-bottom: 3px solid #000 !important;
 }
 
+/* Celdas introducidas por el usuario */
 .sdk-user {
   font-weight: bold;
   color: #000;
 }
 
+/* =========================================
+   MENSAJE
+========================================= */
+
 #sudoku-message {
   margin-top: 15px;
   font-size: 18px;
   font-weight: bold;
+  text-align: center;
 }
 
+/* Error visual */
 .sdk-error {
   background: #ffb3b3 !important;
   border-color: #d32f2f !important;

@@ -1,9 +1,11 @@
+/* ===========================
+   VARIABLES Y BASE GLOBAL
+   =========================== */
 :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
-  color-scheme: light dark;
   color: #242424;
   background-color: #ffffff;
 
@@ -13,56 +15,97 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* ===========================
+   ENLACES
+   =========================== */
 a {
   font-weight: 500;
   color: #646cff;
-  text-decoration: inherit;
+  text-decoration: none;
 }
+
 a:hover {
   color: #535bf2;
 }
 
+/* ===========================
+   BODY (CORREGIDO)
+   =========================== */
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
   min-width: 320px;
   min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
+/* ===========================
+   TITULOS
+   =========================== */
 h1 {
   font-size: 3.2em;
   line-height: 1.1;
 }
 
-button {
+/* ===========================
+   BOTONES (UNIFICADOS)
+   =========================== */
+button,
+.btn {
+  padding: 12px 24px;
+  background: #007bff;
+  color: white;
+  border: none;
   border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
+  font-size: 1rem;
   cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  transition: background 0.2s;
 }
 
+button:hover,
+.btn:hover {
+  background: #0056c7;
+}
+
+button:focus,
+button:focus-visible {
+  outline: 4px auto #007bff55;
+}
+
+/* ===========================
+   INPUTS Y SELECTS (BLANCOS)
+   =========================== */
+input,
+select,
+textarea {
+  background-color: #ffffff;
+  color: #000000;
+  border: 1px solid #ccc;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 4px #007bff66;
+}
+
+/* ===========================
+   MODO CLARO (VITE)
+   =========================== */
 @media (prefers-color-scheme: light) {
   :root {
     color: #213547;
     background-color: #ffffff;
   }
+
   a:hover {
     color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
   }
 }

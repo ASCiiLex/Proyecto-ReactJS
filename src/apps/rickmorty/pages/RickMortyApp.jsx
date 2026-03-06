@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useRickMorty } from "../hooks/useRickMorty";
 
 import RMControls from "../components/RMControls";

@@ -1,0 +1,56 @@
+/* Header grande (landing) */
+.header-large {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;   /* arriba */
+  align-items: center;           /* centrado horizontal */
+  text-align: center;
+  padding-top: 60px;             /* separación desde arriba */
+  padding-bottom: 40px;          /* espacio antes del footer */
+}
+
+.header-large .header-title {
+  font-size: 2.8rem;
+  margin-bottom: 40px;
+}
+
+/* Header pequeño (apps) */
+.header-small {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.header-small .header-title {
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+}
+
+.header-large,
+.header-small {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Botones estilo Home */
+.header-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.header-btn {
+  padding: 16px 32px;
+  background: #007bff;
+  color: white;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.header-btn:hover {
+  background: #0056c7;
+}
