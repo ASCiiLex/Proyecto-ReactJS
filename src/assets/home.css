@@ -1,0 +1,46 @@
+.home-container {
+  text-align: center;
+  padding-top: 60px;
+}
+
+.home-title {
+  font-size: 2.4rem;
+  margin-bottom: 40px;
+}
+
+.home-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.home-button {
+  display: inline-block;
+  padding: 16px 32px;
+  background: #007bff;
+  color: white;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.home-button:hover {
+  background: #0056c7;
+}
+
+.home-footer {
+  margin-top: 40px;
+  font-size: 1rem;
+}
+
+.home-footer a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.home-footer a:hover {
+  text-decoration: underline;
+}
