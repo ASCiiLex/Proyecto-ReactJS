@@ -1,0 +1,1 @@
+export default function BuscaminasApp() { return <h2>Buscaminas</h2>; }

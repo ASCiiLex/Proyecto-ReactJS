@@ -1,0 +1,1 @@
+export default function RickMortyApp() { return <h2>Rick & Morty Explorer</h2>; }

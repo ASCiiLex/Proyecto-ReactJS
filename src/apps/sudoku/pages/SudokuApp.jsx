@@ -1,0 +1,1 @@
+export default function SudokuApp() { return <h2>Sudoku Solver</h2>; }

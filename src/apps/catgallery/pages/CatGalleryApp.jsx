@@ -1,0 +1,1 @@
+export default function CatGalleryApp() { return <h2>CatGallery</h2>; }
