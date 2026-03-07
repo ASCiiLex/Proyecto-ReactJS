@@ -1,13 +1,15 @@
 import CatCard from "./CatCard";
 
-export default function CatGrid({ cats, onSelect }) {
+export default function CatGrid({ cats, favorites, toggleFavorite, onSelect }) {
   return (
     <div id="cat-grid" className="cat-grid">
-      {cats.map(cat => (
+      {cats.map((cat) => (
         <CatCard
           key={cat.id}
-          url={cat.url}
+          cat={cat}
           onClick={() => onSelect(cat.url)}
+          toggleFavorite={toggleFavorite}
+          isFavorite={favorites.some((f) => f.id === cat.id)}
         />
       ))}
     </div>

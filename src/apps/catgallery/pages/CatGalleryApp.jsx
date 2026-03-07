@@ -8,11 +8,23 @@ import "../../../assets/catgallery.css";
 export default function CatGalleryApp() {
   const {
     cats,
+    favorites,
+    toggleFavorite,
+    clearFavorites,
+
     category,
     setCategory,
+    breed,
+    setBreed,
+    breedQuery,
+    setBreedQuery,
+    filteredBreeds,
+    setFilteredBreeds,
+
     loading,
     message,
-    loadCats
+    loadCats,
+    clearCatsAndFilters,
   } = useCatGallery();
 
   const [modalUrl, setModalUrl] = useState(null);
@@ -24,13 +36,35 @@ export default function CatGalleryApp() {
       <CatControls
         category={category}
         setCategory={setCategory}
+        breed={breed}
+        setBreed={setBreed}
+        breedQuery={breedQuery}
+        setBreedQuery={setBreedQuery}
+        filteredBreeds={filteredBreeds}
+        setFilteredBreeds={setFilteredBreeds}
         loadCats={loadCats}
+        clearCatsAndFilters={clearCatsAndFilters}
       />
 
       {loading && <p>Cargando imágenes...</p>}
       {message && <p>{message}</p>}
 
-      <CatGrid cats={cats} onSelect={setModalUrl} />
+      <CatGrid
+        cats={cats}
+        favorites={favorites}
+        toggleFavorite={toggleFavorite}
+        onSelect={setModalUrl}
+      />
+
+      <h3>Favoritos</h3>
+      <button onClick={clearFavorites}>Limpiar favoritos</button>
+
+      <CatGrid
+        cats={favorites}
+        favorites={favorites}
+        toggleFavorite={toggleFavorite}
+        onSelect={setModalUrl}
+      />
 
       <CatModal url={modalUrl} onClose={() => setModalUrl(null)} />
     </section>

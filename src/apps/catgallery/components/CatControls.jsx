@@ -1,8 +1,27 @@
-export default function CatControls({ category, setCategory, loadCats }) {
+export default function CatControls({
+  category,
+  setCategory,
+  breed,
+  setBreed,
+  breedQuery,
+  setBreedQuery,
+  filteredBreeds,
+  setFilteredBreeds,
+  loadCats,
+  clearCatsAndFilters,
+}) {
+  const handleSelectBreed = (b) => {
+    setBreed(b.id);
+    setBreedQuery(b.name);
+    setFilteredBreeds([]); // ocultar sugerencias al seleccionar
+    loadCats(true);
+  };
+
   return (
     <div id="cat-controls" className="cat-controls">
-      <label>
-        Categoría:
+      {/* Categorías */}
+      <label className="cat-control-item">
+        <span>Categoría:</span>
         <select
           value={category}
           onChange={(e) => {
@@ -19,8 +38,33 @@ export default function CatControls({ category, setCategory, loadCats }) {
         </select>
       </label>
 
+      {/* Buscador de razas */}
+      <div className="cat-control-item breed-search">
+        <span>Raza:</span>
+        <input
+          type="text"
+          placeholder="Buscar raza..."
+          value={breedQuery}
+          onChange={(e) => {
+            setBreedQuery(e.target.value);
+          }}
+        />
+
+        {filteredBreeds.length > 0 && (
+          <ul className="breed-suggestions">
+            {filteredBreeds.map((b) => (
+              <li key={b.id} onClick={() => handleSelectBreed(b)}>
+                {b.name}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      {/* Botones */}
       <button onClick={() => loadCats(true)}>Cargar nuevos gatos</button>
       <button onClick={() => loadCats(false)}>Cargar más gatos</button>
+      <button onClick={clearCatsAndFilters}>Resetear lista</button>
     </div>
   );
 }
