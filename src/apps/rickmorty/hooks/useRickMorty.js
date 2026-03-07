@@ -4,17 +4,26 @@ import { fetchCharacters } from "../../../services/rickMortyApi";
 export function useRickMorty() {
   const [characters, setCharacters] = useState([]);
 
+  // Filtros
   const [search, setSearch] = useState("");
+  const [status, setStatus] = useState("");
+  const [species, setSpecies] = useState("");
+  const [type, setType] = useState("");
+  const [gender, setGender] = useState("");
+
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
 
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
 
+  // Favoritos
   const [favorites, setFavorites] = useState([]);
+
+  // Historial
   const [searchHistory, setSearchHistory] = useState([]);
 
-  // Cargar favoritos e historial desde localStorage
+  // Cargar favoritos e historial
   useEffect(() => {
     const favs = localStorage.getItem("rm_favorites");
     if (favs) setFavorites(JSON.parse(favs));
@@ -28,24 +37,20 @@ export function useRickMorty() {
     localStorage.setItem("rm_favorites", JSON.stringify(list));
   };
 
-  const saveHistory = (list) => {
-    setSearchHistory(list);
-    localStorage.setItem("rm_search_history", JSON.stringify(list));
-  };
-
   const toggleFavorite = (char) => {
     const exists = favorites.some((c) => c.id === char.id);
     if (exists) {
-      const updated = favorites.filter((c) => c.id !== char.id);
-      saveFavorites(updated);
+      saveFavorites(favorites.filter((c) => c.id !== char.id));
     } else {
-      const updated = [...favorites, char];
-      saveFavorites(updated);
+      saveFavorites([...favorites, char]);
     }
   };
 
-  const clearFavorites = () => {
-    saveFavorites([]);
+  const clearFavorites = () => saveFavorites([]);
+
+  const saveHistory = (list) => {
+    setSearchHistory(list);
+    localStorage.setItem("rm_search_history", JSON.stringify(list));
   };
 
   const addToHistory = (term) => {
@@ -54,22 +59,27 @@ export function useRickMorty() {
 
     setSearchHistory((prev) => {
       const without = prev.filter((t) => t.toLowerCase() !== trimmed.toLowerCase());
-      const updated = [trimmed, ...without].slice(0, 10); // máx 10 términos
+      const updated = [trimmed, ...without].slice(0, 10);
       saveHistory(updated);
       return updated;
     });
   };
 
-  const clearSearchHistory = () => {
-    saveHistory([]);
-  };
+  const clearSearchHistory = () => saveHistory([]);
 
   async function loadCharacters() {
     setLoading(true);
     setMessage("Cargando personajes...");
 
     try {
-      const data = await fetchCharacters(page, search);
+      const data = await fetchCharacters(page, {
+        name: search,
+        status,
+        species,
+        type,
+        gender,
+      });
+
       setCharacters(data.results);
       setTotalPages(data.info.pages);
       setMessage("");
@@ -88,13 +98,21 @@ export function useRickMorty() {
 
   useEffect(() => {
     loadCharacters();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [page, search]);
+  }, [page, search, status, species, type, gender]);
 
   return {
     characters,
     search,
     setSearch,
+    status,
+    setStatus,
+    species,
+    setSpecies,
+    type,
+    setType,
+    gender,
+    setGender,
+
     page,
     setPage,
     totalPages,

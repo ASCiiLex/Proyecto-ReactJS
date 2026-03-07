@@ -1,12 +1,17 @@
-export async function fetchCharacters(page = 1, search = "") {
+const API_URL = "https://rickandmortyapi.com/api/character/";
+
+export async function fetchCharacters(page, filters) {
   const params = new URLSearchParams({ page });
 
-  if (search) params.set("name", search);
+  if (filters.name) params.append("name", filters.name);
+  if (filters.status) params.append("status", filters.status);
+  if (filters.species) params.append("species", filters.species);
+  if (filters.type) params.append("type", filters.type);
+  if (filters.gender) params.append("gender", filters.gender);
 
-  const url = `https://rickandmortyapi.com/api/character?${params.toString()}`;
+  const res = await fetch(`${API_URL}?${params.toString()}`);
 
-  const response = await fetch(url);
-  if (!response.ok) throw new Error("No encontrado");
+  if (!res.ok) throw new Error("Error en la búsqueda");
 
-  return response.json();
+  return res.json();
 }

@@ -12,6 +12,15 @@ export default function RickMortyApp() {
     characters,
     search,
     setSearch,
+    status,
+    setStatus,
+    species,
+    setSpecies,
+    type,
+    setType,
+    gender,
+    setGender,
+
     page,
     setPage,
     totalPages,
@@ -35,6 +44,14 @@ export default function RickMortyApp() {
       <RMControls
         search={search}
         setSearch={setSearch}
+        status={status}
+        setStatus={setStatus}
+        species={species}
+        setSpecies={setSpecies}
+        type={type}
+        setType={setType}
+        gender={gender}
+        setGender={setGender}
         setPage={setPage}
         searchHistory={searchHistory}
         clearSearchHistory={clearSearchHistory}
