@@ -2,6 +2,14 @@
    BUSCAMINAS
 ========================================= */
 
+.buscaminas-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Controles */
 #buscaminas-controls {
   display: flex;
   gap: 20px;
@@ -9,6 +17,7 @@
   margin-bottom: 15px;
 }
 
+/* Tablero */
 #buscaminas-board {
   display: grid;
   gap: 2px;
@@ -35,16 +44,22 @@
   background: #c2c2c2;
 }
 
-/* Celdas reveladas */
+/* Celdas reveladas + animación */
 .bm-cell.revealed {
   background: #e9e9e9;
   cursor: default;
+  animation: bm-reveal 0.18s ease-out;
 }
 
-/* Banderas (🚩) */
-.bm-cell.flag {
-  background: #ffe08a;
-  color: #c62828;
+@keyframes bm-reveal {
+  from {
+    transform: scale(0.9);
+    opacity: 0.3;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 /* Minas (💣) */
@@ -63,10 +78,26 @@
 .bm-cell.revealed[data-number="7"] { color: #5d4037; }
 .bm-cell.revealed[data-number="8"] { color: #455a64; }
 
+/* Mensaje */
 #buscaminas-message {
   margin-top: 15px;
   font-size: 18px;
   font-weight: bold;
 }
 
+/* Tabla de mejores tiempos */
+.bm-best-times {
+  margin-top: 20px;
+  text-align: center;
+}
 
+.bm-best-times table {
+  border-collapse: collapse;
+  margin: 0 auto 10px;
+}
+
+.bm-best-times th,
+.bm-best-times td {
+  border: 1px solid #ccc;
+  padding: 6px 10px;
+}

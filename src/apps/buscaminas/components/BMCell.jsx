@@ -10,7 +10,10 @@ export default function BMCell({ cell, onLeftClick, onRightClick }) {
 
   return (
     <div
-      className={`bm-cell ${cell.revealed ? "revealed" : ""} ${cell.mine && cell.revealed ? "mine" : ""}`}
+      className={`bm-cell ${cell.revealed ? "revealed" : ""} ${
+        cell.mine && cell.revealed ? "mine" : ""
+      }`}
+      data-number={cell.number || 0}
       onClick={onLeftClick}
       onContextMenu={(e) => {
         e.preventDefault();

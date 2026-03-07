@@ -7,19 +7,25 @@ import "../../../assets/buscaminas.css";
 
 export default function BuscaminasApp() {
   const {
-    size, setSize,
-    mines, setMines,
+    size,
+    setSize,
+    mines,
+    setMines,
     board,
     gameOver,
     message,
     time,
+    bestTimes,
+    clearBestTimes,
     startGame,
     revealCell,
-    toggleFlag
+    toggleFlag,
   } = useMinesweeper();
 
+  const bestEntries = Object.entries(bestTimes);
+
   return (
-    <section>
+    <section className="buscaminas-app">
       <h2>Buscaminas</h2>
 
       <BMControls
@@ -38,6 +44,33 @@ export default function BuscaminasApp() {
         revealCell={revealCell}
         toggleFlag={toggleFlag}
       />
+
+      {bestEntries.length > 0 && (
+        <div className="bm-best-times">
+          <h3>Mejores tiempos</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Tamaño</th>
+                <th>Minas</th>
+                <th>Tiempo (s)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {bestEntries.map(([key, record]) => (
+                <tr key={key}>
+                  <td>{record.size}x{record.size}</td>
+                  <td>{record.mines}</td>
+                  <td>{record.time}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <button className="btn" onClick={clearBestTimes}>
+            Limpiar tabla
+          </button>
+        </div>
+      )}
     </section>
   );
 }
