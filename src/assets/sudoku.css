@@ -1,46 +1,74 @@
 /* =========================================
-   SUDOKU SOLVER – CONTENEDOR PRINCIPAL
+   CONTENEDOR PRINCIPAL
 ========================================= */
 
 .sudoku-app {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 673px;
-  margin: 20px auto;
+  width: fit-content;
+  margin: 0 auto;
   gap: 20px;
 }
 
 /* =========================================
-   BOTONES (ENVOLTORIO)
+   CONTROLES
 ========================================= */
 
-.sudoku-buttons {
+.sdk-controls {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 20px;
+  gap: 12px;
   width: 100%;
-  margin-inline: auto;
+}
+
+/* Botones de modo (grandes) */
+.sdk-mode-btn {
+  padding: 10px 22px;
+  font-size: 18px;
+  border: 2px solid #ccc;
+  background: #eaeaea;
+  cursor: pointer;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.sdk-mode-btn.active {
+  background: #1976d2;
+  color: white;
+  border-color: #1976d2;
+}
+
+/* Botones internos (más pequeños) */
+.sdk-controls button:not(.sdk-mode-btn) {
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+/* Dificultad */
+.sdk-difficulty {
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
 /* =========================================
-   CONTROLES (BOTONES)
+   TIMER
 ========================================= */
 
-#sudoku-controls {
-  display: flex;
-  gap: 15px;
-  justify-content: center;
-  margin-bottom: 15px;
+.sdk-timer {
+  margin: 0;
+  font-weight: bold;
 }
 
 /* =========================================
-   TABLERO SUDOKU
+   TABLERO
 ========================================= */
 
 #sudoku-board {
   display: grid;
-  grid-template-columns: repeat(9, 73px);
+  grid-template-columns: repeat(9, 60px);
   gap: 2px;
   margin: 0 auto;
 }
@@ -50,47 +78,45 @@
 ========================================= */
 
 .sdk-cell {
-  width: 40px;
-  height: 40px;
+  width: 60px;
+  height: 60px;
+  line-height: 60px; /* centra verticalmente */
   text-align: center;
-  font-size: 20px;
+  font-size: 22px;
   border: 1px solid #ccc;
   outline: none;
   background: white;
+  box-sizing: border-box;
 }
 
-.sdk-cell:focus {
-  border-color: #1976d2;
-}
-
-/* Bordes gruesos para bloques 3x3 */
-.sdk-block-border {
-  border-right: 3px solid #000 !important;
-}
-
-.sdk-row-border {
-  border-bottom: 3px solid #000 !important;
-}
-
-/* Celdas introducidas por el usuario */
+/* Números del usuario (muy marcados) */
 .sdk-user {
-  font-weight: bold;
+  font-weight: 800;
   color: #000;
 }
 
-/* =========================================
-   MENSAJE
-========================================= */
-
-#sudoku-message {
-  margin-top: 15px;
-  font-size: 18px;
-  font-weight: bold;
-  text-align: center;
-}
-
-/* Error visual */
+/* Errores */
 .sdk-error {
   background: #ffb3b3 !important;
   border-color: #d32f2f !important;
+}
+
+/* =========================================
+   TABLA DE MEJORES TIEMPOS
+========================================= */
+
+.sdk-best-times {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.sdk-best-times table {
+  border-collapse: collapse;
+  margin: 0 auto 10px;
+}
+
+.sdk-best-times th,
+.sdk-best-times td {
+  border: 1px solid #ccc;
+  padding: 6px 10px;
 }
